@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Product</title>
+</head>
+
+<body>
+
+    <h2>Update Product Details</h2>
+
+    <!-- Logout Button -->
+    <form th:action="@{/logout}" method="post">
+        <input type="submit" value="Logout">
+    </form>
+
+    <br>
+
+    <!-- Update Product Form -->
+    <form th:action="@{/update}" method="post">
+
+        <!-- CSRF Token -->
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <!-- Product ID -->
+        <input type="hidden"
+               name="pid"
+               th:value="${product.pid}">
+
+        Product Name:
+
+        <input type="text"
+               name="pname"
+               th:value="${product.pname}"
+               required>
+
+        <br><br>
+
+        Price:
+
+        <input type="number"
+               name="price"
+               step="0.01"
+               th:value="${product.price}"
+               required>
+
+        <br><br>
+
+        Quantity:
+
+        <input type="number"
+               name="quantity"
+               th:value="${product.quantity}"
+               required>
+
+        <br><br>
+
+        <input type="submit" value="Update Product">
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/view}">Back to Product List</a>
+
+</body>
+
+</html>

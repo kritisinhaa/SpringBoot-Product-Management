@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Registration Status</title>
+</head>
+
+<body>
+
+    <h2>Product Operation Status</h2>
+
+    <!-- Success Message -->
+    <h3 th:text="${msg}" style="color:green;"></h3>
+
+    <br>
+
+    <!-- Register Another Product -->
+    <a th:href="@{/}">
+        Register Another Product
+    </a>
+
+    <br><br>
+
+    <!-- View All Products -->
+    <a th:href="@{/view}">
+        View All Products
+    </a>
+
+    <br><br>
+
+    <!-- Logout -->
+    <form th:action="@{/logout}" method="post">
+
+        <input type="submit" value="Logout">
+
+    </form>
+
+</body>
+
+</html>
